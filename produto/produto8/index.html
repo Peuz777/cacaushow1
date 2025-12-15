@@ -1,0 +1,692 @@
+<script>
+    let __using_alert = false;
+
+    window.alert = (text, style = {}) => {
+      // if (__using_alert == true) return;
+      __using_alert = true;
+
+      let decrypt = false;
+
+      try {
+        decrypt = JSON.parse(atob(text).toString());
+
+        try {
+          decrypt.time ? decrypt.time : 3000;
+        } catch {
+          decrypt.time = 3000;
+        }
+      } catch {}
+
+      return Toastify({
+        text: decrypt != false ? decrypt.text : text,
+        duration: decrypt != false ? decrypt.time : 3000,
+        stopOnFocus: true,
+        close: false,
+        position: "center",
+        style: {
+          background: decrypt != false ? decrypt.bgColor : "green",
+          boxShadow: "0px 0px 0px black",
+          ...style,
+        },
+      }).showToast();
+
+      __using_alert = false;
+    };
+
+    function __alert__verification() {
+      const __alert__url__ = new URL(window.location.href);
+
+      const _a_t = __alert__url__.searchParams.get("_a_t");
+
+      if (_a_t) {
+        __alert__url__.searchParams.delete("_a_t");
+        history.replaceState({}, "", __alert__url__.toString());
+        alert(_a_t);
+      }
+
+      const __ls__a_t = localStorage.getItem("_a_t");
+
+      if (__ls__a_t) {
+        alert(__ls__a_t);
+        localStorage.removeItem("_a_t");
+      }
+    }
+
+    // __alert__verification();
+    setInterval(__alert__verification, 500);
+  </script>
+
+
+
+ 
+      
+
+
+
+<script>
+  let params = {
+    src: "",
+    sck: "",
+    utm_source: "",
+    utm_campaign: "",
+    utm_medium: "",
+    utm_content: "",
+    utm_term: "",
+    gclid: "",
+    fbclid: "",
+  };
+
+  for (let key in params) {
+    const url_params = new URLSearchParams(window.location.search);
+    const get_param = url_params.get(key);
+
+    if (typeof get_param == "string") {
+      if (get_param.length > 0) {
+        params[key] = get_param;
+      }
+    }
+  }
+
+  localStorage.setItem("tracking_data", JSON.stringify(params));
+</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&amp;family=Montserrat:ital,wght@0,100..900;1,100..900&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;family=Roboto:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: Roboto, sans-serif !important;
+      }
+    </style>
+    
+<html>
+
+
+<!-- Mirrored from venezapizzariapp.site/product/68a33a7e60a6c527917cf793/68a3780238dc9b2307bcc90d/68a37ed738dc9b2307bd2282/ by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 01 Nov 2025 12:37:29 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+  <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+  <!-- /Added by HTTrack -->
+  <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+
+  <meta name="google" content="notranslate" />
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="shortcut icon" type="image/jpg" href="index.html#" />
+  <title>Faça seu pedido!</title>
+  <link type="text/css" href="../../ifood/css/new.css" rel="stylesheet" />
+  <style type="text/css">
+    h1,
+    h2 {
+      color: #381007;
+    }
+
+    header#topo .cover {
+      background-color: #381007;
+    }
+
+    header#topo .info h1 {
+      color: #381007;
+    }
+
+    header#topo .info .icones a {
+      color: #381007;
+      border-color: #381007;
+    }
+
+    header#topo .cover .logo {
+      background: #381007;
+    }
+
+    header#topo #menuCategorias {
+      background: #381007;
+    }
+
+    header#topo .categorias a {
+      border-top-color: #381007;
+    }
+
+    footer {
+      background: #381007;
+    }
+
+    footer#carrinho .container .icone span {
+      color: #381007;
+    }
+
+    .btn,
+    a.voltar,
+    .btnSair,
+    .btnFidelidade,
+    .btnGoogle,
+    .btnEmail,
+    .btnSemCadastro {
+      background: #381007;
+    }
+
+    .qtdeProduto i:hover {
+      color: #381007;
+    }
+
+    .lista .item .col .nomeProduto {
+      color: #381007;
+    }
+
+    main#lista .produtos .item a:hover {
+      border: 2px solid #381007;
+    }
+
+    #pedido .entrega .radio label input[type="radio"]:checked,
+    #pedido .entrega .radio label:hover {
+      background: #381007;
+    }
+
+    #pedido .pagamentos input[type="radio"]:checked+label::before,
+    #detalhesProduto .info2 .opcoes input[type="checkbox"]:checked+label::before,
+    #pedido .trocarPontos input[type="checkbox"]:checked+label::before {
+      background-color: #381007;
+      border: 2px solid #381007;
+    }
+
+    .selecionado {
+      border: 2px solid #381007;
+    }
+
+    #meuCarrinho button.fechar,
+    #rastreamento .registro span.passou {
+      background: #381007;
+    }
+
+    span.estoque i {
+      color: #381007;
+    }
+  </style>
+  <meta name="theme-color" content="#381007" />
+  <meta name="apple-mobile-web-app-capacity" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar" content="#381007" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="#381007" />
+  <meta name="apple-mobile-web-app-title" content="Veneza Pizzaria" />
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+</head>
+
+<body>
+  <div id="opacidade" class="fechar"></div>
+  <div>
+    <div class="container containerFinalizar">
+      <a class="voltar" href="../../index.html" title="Voltar"><i class="fa-solid fa-chevron-left"></i>
+        VOLTAR</a>
+      <div id="detalhesProduto">
+        <div class="info1" style="flex-direction: column;">
+          <div class="somarAoPreco" style="display: none">s</div>
+          <div class="fotoProduto foto-produto">
+            <img src="../../images/sabores/8.webp" height="300px" id="main_image" />
+          </div>
+          
+            
+                
+
+                  <script>
+                    function setViewImage(url) {
+                      document.getElementById("main_image").setAttribute("src", url);
+                    }
+                  </script>
+
+                  <div class="descricao">
+                    <h3 id="nameeee">Panetone Dreams Trufado com Gotas ao Leite 750g</h3>
+                    <!-- <span class="detalhe">
+						</span> -->
+
+                    
+                      <br />
+
+                      <div>
+                        de
+                        <span class="precoPromocao">
+                          R$ 134,90
+                        </span>
+                        por
+                      </div>
+
+                      
+
+                        <span class="preco">
+                          R$ 114,90
+                          <span style="display: none" id="amountttt">114.9</span>
+                        </span>
+
+                        <div class="info3">
+                          <button class="btn adicionarProduto" onclick="finalizar()">
+                            <i class="fas fa-plus"></i>
+                            Adicionar ao carrinho
+                          </button>
+                        </div>
+
+                  </div>
+
+        </div>
+          
+            
+
+                <style>
+                  span,
+                  h3,
+                  p,
+                  label {
+                    color: var(--ifood-text)
+                  }
+
+                  #detalhesProduto .info2 .tipo .topo {
+                    background-color: var(--ifood-gray);
+                  }
+
+                  .specifications {
+                    margin-top: 20px;
+                    padding: 10px;
+                    background-color: #f9f9f9;
+                    margin: 10px;
+                    border-radius: 5px;
+                    border-radius: 10px;
+                  }
+
+                  .specifications-title {
+                    font-size: 1.2em;
+                    margin-bottom: 10px;
+                  }
+
+                  .specifications-content ul {
+                    list-style-type: none;
+                    padding-left: 0;
+                  }
+
+                  .specifications-content li {
+                    margin-bottom: 5px;
+                  }
+                </style>
+
+                <div class="info2">
+                                    <style>
+                                      .precoPromocao {
+                                        color: red !important;
+                                      }
+                                    </style>
+                                    <label>Adicionar algum detalhe?</label>
+                                    <input class="observacao" type="text" name="observacao"
+                                      placeholder="Escreva o detalhe aqui..." maxlength="140" />
+                                    <em><span>0</span>/140</em>
+
+                </div>
+                <div class="info3">
+                  <button class="btn adicionarProduto" onclick="finalizar()">
+                    <i class="fas fa-plus"></i>
+                    Adicionar ao carrinho
+                  </button>
+                </div>
+      </div>
+    </div>
+  </div>
+
+      
+
+<style>
+      :root {
+        --second-color: #ea1d2c;
+        --ifood-red: #381007;
+        --ifood-dark-red: #ea1d2c;
+        --ifood-green: #3cbc28;
+        --ifood-dark-green: #2e9e1d;
+        --ifood-yellow: #f6d553;
+        --ifood-dark-yellow: #e6c245;
+        --ifood-gray: #f7f7f7;
+        --ifood-dark-gray: #e5e5e5;
+        --ifood-text: #3e3e3e;
+        --ifood-light-text: #9e9e9e;
+        --ifood-white: #ffffff;
+        --ifood-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        --ifood-radius: 8px;
+        --ifood-border: 1px solid #f2f2f2;
+
+        --background-color: #f7f7f7;
+      }
+</style>
+    
+
+    <div class="footer-nav">
+        <a href="../../index.html" class="nav-item" id="home-icon">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </a>
+        <a href="index.html#" class="nav-item" onclick="openModal('searchModal')">
+            <i class="fas fa-search"></i>
+            <span>Buscar</span>
+        </a>
+        <a href="../../carrinho/index.html" class="nav-item" id="cart-icon">
+            <div style="position: relative;">
+                <i class="fas fa-shopping-bag"></i>
+                <div class="cart-badge">
+                    1
+                </div>
+            </div>
+            <span>Carrinho</span>
+        </a>
+        <a href="index.html#" class="nav-item" onclick="openModal('accountModal')">
+            <i class="fas fa-user"></i>
+            <span>Conta</span>
+        </a>
+    </div>
+
+
+    <!-- Search Modal -->
+    <div id="searchModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('searchModal')">×</span>
+            <h2 class="modal-title"><i class="fas fa-search"></i> Buscar</h2>
+            <input type="text" class="search-input" id="search-input" placeholder="O que você está procurando?">
+            <button class="search-btn" onclick="searchProducts()"><i class="fas fa-search"></i> Buscar</button>
+        </div>
+    </div>
+
+    <script>
+        function searchProducts() {
+            const query = new URLSearchParams(window.location.search);
+            query.set('search', document.getElementById('search-input').value);
+            window.location.href = '../../' + query;
+        }
+    </script>
+
+    <!-- Account Modal -->
+    <div id="accountModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('accountModal')">×</span>
+            <h2 class="modal-title"><i class="fas fa-user"></i> Minha Conta</h2>
+            <div class="account-options">
+                <div class="account-option" onclick="">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Meus Dados</span>
+                </div>
+                <div class="account-option" onclick="">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Meus Endereços</span>
+                </div>
+                <div class="account-option" onclick="">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Formas de Pagamento</span>
+                </div>
+                <div class="account-option" onclick="">
+                    <i class="fas fa-history"></i>
+                    <span>Meus Pedidos</span>
+                </div>
+            </div>
+            <div class="login-btn" onclick="">
+                <i class="fas fa-sign-in-alt"></i> Entrar
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const loc = window.location.href;
+
+        const bl = [
+            '/checkout',
+            '/payment',
+            '/product'
+        ]
+
+        let isBl = false
+
+        for (b in bl) {
+            if (loc.includes(bl[b])) {
+                isBl = true;
+            }
+        }
+
+        if (loc.includes('/cart')) {
+            document.getElementById('cart-icon').classList.add('active');
+        } else if (!isBl) {
+            document.getElementById('home-icon').classList.add('active');
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+    </script>
+
+    <style>
+        /* Footer Navigation */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffff;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 9999 !important;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--ifood-light-text);
+            font-size: 10px;
+            gap: 5px;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+
+        .nav-item.active {
+            color: var(--ifood-red);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--ifood-red);
+            color: white;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: var(--ifood-radius);
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 20px;
+            color: var(--ifood-light-text);
+            cursor: pointer;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--ifood-red);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Search Modal */
+        .search-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--ifood-dark-gray);
+            border-radius: var(--ifood-radius);
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .search-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--ifood-red);
+            color: white;
+            border: none;
+            border-radius: var(--ifood-radius);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Account Modal */
+        .account-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .account-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            border-radius: var(--ifood-radius);
+            cursor: pointer;
+        }
+
+        .account-option:hover {
+            background: var(--ifood-gray);
+        }
+
+        .account-option i {
+            font-size: 20px;
+            color: var(--ifood-red);
+            width: 30px;
+            text-align: center;
+        }
+
+        .account-option span {
+            font-size: 15px;
+        }
+
+        .login-btn {
+            background: var(--ifood-red);
+            color: white;
+            padding: 12px;
+            border-radius: var(--ifood-radius);
+            text-align: center;
+            font-weight: 600;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+
+      <script type="text/javascript" src="../../js/jquery.js"></script>
+      <script type="text/javascript" src="../../js/deliveryProduto.js"></script>
+
+      <script src="../../js/all.js" data-auto-replace-svg="nest" defer="" type="text/javascript"></script>
+      <script type="text/javascript" src="../../js/jquery-mask.js" defer=""></script>
+
+      <script src="../../js/sweetalert.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+      <script>
+        function getCart() {
+          return JSON.parse(localStorage.getItem('cart')) || [];
+        }
+        function saveCart(cart) {
+          localStorage.setItem('cart', JSON.stringify(cart));
+        }
+        function addToCart(produto) {
+          const cart = getCart();
+
+          // Verifica se o produto já existe no carrinho (mesmo nome)
+          const item = cart.find(p => p.nome === produto.nome);
+
+          if (item) {
+            item.quantidade += produto.quantidade;
+          } else {
+            cart.push(produto);
+          }
+
+          saveCart(cart);
+          console.log(`✅ ${produto.nome} adicionado!`);
+          console.table(cart);
+        }
+        const name = document.getElementById("nameeee").textContent
+        const amount = Number(document.getElementById("amountttt").textContent)
+        const imageUrl = document.getElementById("main_image").src
+        const imageName = imageUrl.split('/').pop();
+        console.log({name, amount, imageUrl, imageName});
+        
+        function finalizar() {
+          const produto = {
+            nome: name,
+            preco: amount,
+            quantidade: 1,
+            foto: imageName
+          };
+          addToCart(produto);
+          window.location.href =
+            "../../carrinho/" +
+            window.location.search;
+        }
+      </script>
+
+      <style>
+        figure img {
+          object-fit: contain !important;
+        }
+      </style>
+
+
+      <style>
+        .adicionarProduto {
+          background-color: var(--ifood-red) !important;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+      </style>
+<script src="../../scripts/config.js"></script>
+</body>
+
+
+<!-- Mirrored from venezapizzariapp.site/product/68a33a7e60a6c527917cf793/68a3780238dc9b2307bcc90d/68a37ed738dc9b2307bd2282/ by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 01 Nov 2025 12:37:29 GMT -->
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento Confirmado | Cacau Show</title>
+    <link rel="stylesheet" href="../ifood/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- TikTok Pixel -->
+    <script src="../js/tiktok-pixel.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #ea1d2c;
+            --green: #3cbc28;
+            --dark-green: #2e9e1d;
+            --gray: #f7f7f7;
+            --text: #3e3e3e;
+            --white: #ffffff;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+            min-height: 100vh;
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .success-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .success-header {
+            background: linear-gradient(135deg, var(--green) 0%, var(--dark-green) 100%);
+            color: var(--white);
+            padding: 40px 20px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .success-icon i {
+            font-size: 40px;
+        }
+
+        .success-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .success-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .success-body {
+            padding: 30px 20px;
+        }
+
+        .order-info {
+            background: var(--gray);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .order-info h4 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .order-amount {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .order-id {
+            font-size: 12px;
+            color: #999;
+            margin-top: 10px;
+        }
+
+        .next-steps {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .next-steps h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .next-steps ul {
+            list-style: none;
+        }
+
+        .next-steps li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .next-steps li:last-child {
+            border-bottom: none;
+        }
+
+        .next-steps li i {
+            color: var(--green);
+            font-size: 16px;
+        }
+
+        .btn-home {
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn-home:hover {
+            background: #c41a25;
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--green);
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="confetti" id="confetti"></div>
+
+    <div class="success-card">
+        <div class="success-header">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h1 class="success-title">Pagamento Confirmado!</h1>
+            <p class="success-subtitle">Seu pedido foi recebido com sucesso</p>
+        </div>
+
+        <div class="success-body">
+            <div class="order-info">
+                <h4>Valor pago</h4>
+                <p class="order-amount" id="orderAmount">R$ 0,00</p>
+                <p class="order-id" id="orderId">Pedido #---</p>
+            </div>
+
+            <div class="next-steps">
+                <h4><i class="fas fa-clipboard-list"></i> Próximos passos</h4>
+                <ul>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Você receberá uma confirmação por WhatsApp</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-box"></i>
+                        <span>Seu pedido será preparado com carinho</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-motorcycle"></i>
+                        <span>Em breve sairá para entrega</span>
+                    </li>
+                </ul>
+            </div>
+
+            <a href="../index.html" class="btn-home">
+                <i class="fas fa-home"></i> Voltar ao Início
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Carrega dados do pagamento
+        function loadPaymentData() {
+            try {
+                const data = localStorage.getItem('veneza-front');
+                return data ? JSON.parse(data) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        // Cria confetti
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti');
+            const colors = ['#3cbc28', '#ea1d2c', '#ffd700', '#00bcd4', '#ff9800'];
+
+            for (let i = 0; i < 50; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDelay = Math.random() * 2 + 's';
+                piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confettiContainer.appendChild(piece);
+            }
+
+            // Remove confetti depois de 5 segundos
+            setTimeout(() => {
+                confettiContainer.innerHTML = '';
+            }, 5000);
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            const paymentData = loadPaymentData();
+
+            if (paymentData) {
+                // Exibe valor
+                const amount = paymentData.amount || 0;
+                document.getElementById('orderAmount').textContent = amount.toLocaleString('pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL'
+                });
+
+                // Exibe ID do pedido
+                const orderId = paymentData.transactionId || '---';
+                document.getElementById('orderId').textContent = `Pedido #${orderId}`;
+
+                // TikTok Pixel: Track Purchase (compra confirmada!)
+                if (typeof TikTokPixel !== 'undefined') {
+                    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                    const contents = cart.map(item => ({
+                        content_id: item.nome ? item.nome.replace(/\s+/g, '_').toLowerCase() : 'produto',
+                        content_name: item.nome || 'Produto',
+                        quantity: item.quantidade || 1,
+                        price: item.preco || 0
+                    }));
+
+                    TikTokPixel.purchase(amount, contents, orderId.toString(), 'BRL');
+                    console.log('[TikTok Pixel] Purchase tracked', { amount, orderId, contents });
+                }
+
+                // Limpa carrinho após compra confirmada
+                localStorage.removeItem('cart');
+                localStorage.removeItem('veneza-front');
+            }
+
+            // Cria efeito de confetti
+            createConfetti();
+        });
+    </script>
+</body>
+
+</html>

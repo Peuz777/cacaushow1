@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento PIX | Cacau Show</title>
+    <link rel="stylesheet" href="../ifood/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- TikTok Pixel -->
+    <script src="../js/tiktok-pixel.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #ea1d2c;
+            --primary-dark: #381007;
+            --green: #3cbc28;
+            --dark-green: #2e9e1d;
+            --gray: #f7f7f7;
+            --dark-gray: #e5e5e5;
+            --text: #3e3e3e;
+            --light-text: #9e9e9e;
+            --white: #ffffff;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        .header {
+            background: var(--white);
+            padding: 15px 20px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-btn {
+            color: var(--primary-color);
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .payment-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .payment-header {
+            background: var(--green);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .payment-header i {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .payment-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .payment-body {
+            padding: 25px;
+        }
+
+        .amount-display {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .amount-label {
+            font-size: 14px;
+            color: var(--light-text);
+            margin-bottom: 5px;
+        }
+
+        .amount-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .qrcode-container {
+            background: var(--gray);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .qrcode-container img {
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .qrcode-placeholder {
+            width: 220px;
+            height: 220px;
+            background: var(--dark-gray);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .pix-code-container {
+            margin-bottom: 20px;
+        }
+
+        .pix-code-label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pix-code {
+            background: var(--gray);
+            border: 2px dashed var(--dark-gray);
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 12px;
+            word-break: break-all;
+            color: var(--text);
+            max-height: 100px;
+            overflow-y: auto;
+        }
+
+        .copy-btn {
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .copy-btn.copied {
+            background: var(--green);
+        }
+
+        .instructions {
+            background: #fff9e6;
+            border: 1px solid #ffd966;
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .instructions h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #996600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-paid {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-checking {
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff3e0 100%);
+            border: 2px solid #4caf50;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .status-checking-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-checking .spinner-small {
+            width: 24px;
+            height: 24px;
+            border: 3px solid #e0e0e0;
+            border-top-color: #4caf50;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .status-checking-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        .status-checking-subtext {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .timer {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background: var(--gray);
+            border-radius: 8px;
+        }
+
+        .timer-label {
+            font-size: 12px;
+            color: var(--light-text);
+        }
+
+        .timer-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--dark-gray);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            margin-top: 15px;
+            color: var(--light-text);
+            font-size: 14px;
+        }
+
+        .error-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .error-icon {
+            font-size: 50px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .error-message {
+            font-size: 16px;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .retry-btn {
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            cursor: pointer;
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px;
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="header-content">
+            <a href="../checkout/" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+            <h1 class="header-title"><i class="fas fa-qrcode"></i> Pagamento PIX</h1>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Loading State -->
+        <div class="payment-card" id="loadingState">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p class="loading-text">Gerando seu PIX...</p>
+            </div>
+        </div>
+
+        <!-- Error State -->
+        <div class="payment-card hidden" id="errorState">
+            <div class="error-container">
+                <div class="error-icon"><i class="fas fa-exclamation-circle"></i></div>
+                <p class="error-message" id="errorMessage">Erro ao gerar o pagamento</p>
+                <button class="retry-btn" onclick="window.location.href='../checkout/'">
+                    <i class="fas fa-redo"></i> Tentar Novamente
+                </button>
+            </div>
+        </div>
+
+        <!-- Payment State -->
+        <div class="payment-card hidden" id="paymentState">
+            <div class="payment-header">
+                <i class="fas fa-qrcode"></i>
+                <h2>Pague com PIX</h2>
+            </div>
+            <div class="payment-body">
+                <div class="amount-display">
+                    <p class="amount-label">Valor a pagar</p>
+                    <p class="amount-value" id="amountValue">R$ 0,00</p>
+                </div>
+
+                <div class="qrcode-container">
+                    <img id="qrcodeImage" src="" alt="QR Code PIX">
+                </div>
+
+                <div class="pix-code-container">
+                    <p class="pix-code-label"><i class="fas fa-copy"></i> Código PIX Copia e Cola</p>
+                    <div class="pix-code" id="pixCode"></div>
+                </div>
+
+                <button class="copy-btn" id="copyBtn" onclick="copyPixCode()">
+                    <i class="fas fa-copy"></i> Copiar Código PIX
+                </button>
+
+                <div class="timer">
+                    <p class="timer-label">Tempo restante para pagamento</p>
+                    <p class="timer-value" id="timerValue">30:00</p>
+                </div>
+
+                <div class="instructions">
+                    <h4><i class="fas fa-info-circle"></i> Como pagar</h4>
+                    <ol>
+                        <li>Abra o app do seu banco ou carteira digital</li>
+                        <li>Escolha pagar com PIX</li>
+                        <li>Escaneie o QR Code ou copie o código</li>
+                        <li>Confirme o pagamento</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status de verificação do pagamento -->
+        <div class="status-checking" id="statusChecking">
+            <div class="status-checking-inner">
+                <div class="spinner-small"></div>
+                <p class="status-checking-text"><i class="fas fa-search-dollar"></i> Verificando pagamento...</p>
+                <p class="status-checking-subtext" id="statusCheckingText">Aguardando confirmação do PIX</p>
+            </div>
+        </div>
+
+        <div class="secure-badge">
+            <i class="fas fa-shield-alt"></i> Pagamento 100% seguro
+        </div>
+    </div>
+
+    <script>
+        let paymentData = null;
+        let timerInterval = null;
+        let timeLeft = 30 * 60; // 30 minutos em segundos
+
+        // Carrega dados do localStorage
+        function loadPaymentData() {
+            try {
+                const data = localStorage.getItem('veneza-front');
+                if (!data) {
+                    showError('Dados de pagamento não encontrados');
+                    return null;
+                }
+                return JSON.parse(data);
+            } catch (e) {
+                showError('Erro ao carregar dados de pagamento');
+                return null;
+            }
+        }
+
+        // Mostra estado de erro
+        function showError(message) {
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('paymentState').classList.add('hidden');
+            document.getElementById('errorState').classList.remove('hidden');
+            document.getElementById('errorMessage').textContent = message;
+        }
+
+        // Mostra estado de pagamento
+        function showPayment(data) {
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('errorState').classList.add('hidden');
+            document.getElementById('paymentState').classList.remove('hidden');
+
+            // Valor
+            const amount = data.amount || 0;
+            document.getElementById('amountValue').textContent = amount.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+
+            // QR Code
+            const pixCode = data.pix?.qrcode || '';
+            if (pixCode) {
+                // Gera QR Code usando API pública
+                const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(pixCode)}`;
+                document.getElementById('qrcodeImage').src = qrCodeUrl;
+                document.getElementById('pixCode').textContent = pixCode;
+            } else {
+                showError('QR Code não disponível');
+                return;
+            }
+
+            // Inicia timer
+            startTimer();
+
+            // Inicia verificação de pagamento
+            startPaymentCheck();
+
+            // TikTok Pixel: Track CompletePayment (pagamento PIX gerado)
+            if (typeof TikTokPixel !== 'undefined') {
+                const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                const contents = cart.map(item => ({
+                    content_id: item.nome ? item.nome.replace(/\s+/g, '_').toLowerCase() : 'produto',
+                    content_name: item.nome || 'Produto',
+                    quantity: item.quantidade || 1,
+                    price: item.preco || 0
+                }));
+                TikTokPixel.completePayment(data.amount, contents, 'BRL');
+                console.log('[TikTok Pixel] CompletePayment tracked', { amount: data.amount, contents });
+            }
+        }
+
+        // Polling para verificar status do pagamento
+        let checkInterval = null;
+        let checkCount = 0;
+        const MAX_CHECKS = 180; // 30 minutos (a cada 10 segundos)
+
+        function startPaymentCheck() {
+            if (!paymentData?.transactionId) {
+                console.log('[PaymentCheck] No transaction ID available');
+                return;
+            }
+
+            console.log('[PaymentCheck] Starting payment status checks...');
+
+            // Verifica imediatamente
+            checkPaymentStatus();
+
+            // Verifica a cada 10 segundos
+            checkInterval = setInterval(() => {
+                checkCount++;
+                if (checkCount >= MAX_CHECKS) {
+                    clearInterval(checkInterval);
+                    updateStatusText('Tempo de verificação expirado');
+                    return;
+                }
+                checkPaymentStatus();
+            }, 10000);
+        }
+
+        async function checkPaymentStatus() {
+            try {
+                const response = await fetch(`../api/verificar-pagamento.php?id=${paymentData.transactionId}`);
+                const data = await response.json();
+
+                console.log('[PaymentCheck] Status:', data);
+
+                if (data.isPaid) {
+                    // Pagamento confirmado!
+                    clearInterval(checkInterval);
+                    clearInterval(timerInterval);
+
+                    updateStatusText('Pagamento confirmado! Redirecionando...');
+                    document.getElementById('statusChecking').style.background = '#d4edda';
+                    document.getElementById('statusChecking').style.borderColor = '#28a745';
+
+                    // Aguarda 2 segundos e redireciona para página de obrigado
+                    setTimeout(() => {
+                        window.location.href = '../obrigado/';
+                    }, 2000);
+                } else {
+                    updateStatusText(`Aguardando pagamento... (verificação ${checkCount + 1})`);
+                }
+            } catch (error) {
+                console.error('[PaymentCheck] Error:', error);
+                updateStatusText('Verificando pagamento...');
+            }
+        }
+
+        function updateStatusText(text) {
+            const el = document.getElementById('statusCheckingText');
+            if (el) el.textContent = text;
+        }
+
+        // Timer de expiração
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    clearInterval(checkInterval);
+                    showError('Tempo de pagamento expirado');
+                    return;
+                }
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timerValue').textContent =
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Copiar código PIX
+        function copyPixCode() {
+            const pixCode = document.getElementById('pixCode').textContent;
+            navigator.clipboard.writeText(pixCode).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.innerHTML = '<i class="fas fa-check"></i> Código Copiado!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i> Copiar Código PIX';
+                    btn.classList.remove('copied');
+                }, 3000);
+            }).catch(() => {
+                // Fallback para navegadores antigos
+                const textarea = document.createElement('textarea');
+                textarea.value = pixCode;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                const btn = document.getElementById('copyBtn');
+                btn.innerHTML = '<i class="fas fa-check"></i> Código Copiado!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i> Copiar Código PIX';
+                    btn.classList.remove('copied');
+                }, 3000);
+            });
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            paymentData = loadPaymentData();
+            if (paymentData) {
+                if (paymentData.success && paymentData.pix?.qrcode) {
+                    showPayment(paymentData);
+                } else {
+                    showError(paymentData.message || paymentData.error || 'Erro ao processar pagamento');
+                }
+            }
+        });
+
+        // Limpa intervalos ao sair da página
+        window.addEventListener('beforeunload', () => {
+            if (checkInterval) clearInterval(checkInterval);
+            if (timerInterval) clearInterval(timerInterval);
+        });
+    </script>
+</body>
+
+</html>
